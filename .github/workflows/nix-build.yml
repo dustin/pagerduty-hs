@@ -13,8 +13,10 @@ jobs:
     - uses: cachix/install-nix-action@v32
       with:
         nix_path: nixpkgs=channel:nixos-unstable
+        extra_nix_config: |
+          experimental-features = nix-command flakes
     - uses: cachix/cachix-action@v17
       with:
         name: dustin
         signingKey: '${{ secrets.CACHIX_SIGNING_KEY }}'
-    - run: nix-build -A pagerduty-hs.components.library
+    - run: nix build .#default
